@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OCT（高平区立おくざしき図書館）</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230ea5e9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'></path><path d='M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'></path></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Shippori Mincho"', 'serif'],
+              sans: ['"Shippori Mincho"', 'serif'],
+            },
+            colors: {
+              oct: {
+                50: '#f0f9ff',
+                100: '#e0f2fe',
+                200: '#bae6fd',
+                300: '#7dd3fc',
+                400: '#38bdf8',
+                500: '#0ea5e9',
+                600: '#0284c7',
+                700: '#0369a1',
+                800: '#075985',
+                900: '#0c4a6e',
+                950: '#082f49',
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      body { background-color: #fcfcfc; color: #0c4a6e; font-family: "Shippori Mincho", serif; }
+      
+      /* Rich Text Rendering Styles */
+      .rich-text { line-height: 2.2; color: #334155; }
+      .rich-text p { margin-bottom: 1.5em; min-height: 1em; } /* 改行対策 */
+      .rich-text h2 { font-size: 1.8em; font-weight: 700; color: #0c4a6e; border-bottom: 2px solid #0ea5e9; margin: 2.5em 0 1.2em; padding-bottom: 0.4em; }
+      .rich-text h3 { font-size: 1.4em; font-weight: 700; color: #0c4a6e; margin: 2em 0 1em; display: flex; align-items: center; gap: 0.6em; }
+      .rich-text h3::before { content: ''; width: 6px; height: 1.2em; background: #0ea5e9; display: inline-block; border-radius: 3px; }
+      
+      .rich-text blockquote { border-left: 5px solid #cbd5e1; padding: 1em 0 1em 2em; margin: 2.5em 0; font-style: italic; color: #64748b; background: #f8fafc; border-radius: 0 1rem 1rem 0; }
+      .rich-text .rt-note { font-size: 0.85em; color: #94a3b8; display: block; margin-top: -0.5em; margin-bottom: 1.5em; }
+      .rich-text .rt-note::before { content: '※'; margin-right: 0.3em; }
+      
+      /* Boxes */
+      .rich-text .rt-box-normal { background: #ffffff; border: 1px solid #cbd5e1; padding: 2em; border-radius: 24px; margin: 2.5em 0; color: #334155; }
+
+      .rich-text .rt-box-info { background: #f0f9ff; border: 1px solid #bae6fd; padding: 2em; border-radius: 24px; margin: 2.5em 0; position: relative; color: #0369a1; }
+      .rich-text .rt-box-info::after { content: 'INFORMATION'; position: absolute; top: -12px; right: 24px; background: #0ea5e9; color: white; font-size: 11px; font-weight: bold; padding: 3px 12px; border-radius: 6px; }
+      
+      .rich-text .rt-box-important { background: #fff1f2; border: 1px solid #fecdd3; padding: 2em; border-radius: 24px; margin: 2.5em 0; position: relative; color: #be123c; }
+      .rich-text .rt-box-important::after { content: 'IMPORTANT'; position: absolute; top: -12px; right: 24px; background: #e11d48; color: white; font-size: 11px; font-weight: bold; padding: 3px 12px; border-radius: 6px; }
+
+      .rich-text .rt-box-memo { background: #f0fdf4; border: 1px solid #bbf7d0; padding: 2em; border-radius: 24px; margin: 2.5em 0; position: relative; color: #15803d; }
+      .rich-text .rt-box-memo::after { content: 'MEMO'; position: absolute; top: -12px; right: 24px; background: #16a34a; color: white; font-size: 11px; font-weight: bold; padding: 3px 12px; border-radius: 6px; }
+
+      .rich-text .rt-box-check { background: #fffbeb; border: 1px solid #fde68a; padding: 2em; border-radius: 24px; margin: 2.5em 0; position: relative; color: #b45309; }
+      .rich-text .rt-box-check::after { content: 'CHECK'; position: absolute; top: -12px; right: 24px; background: #d97706; color: white; font-size: 11px; font-weight: bold; padding: 3px 12px; border-radius: 6px; }
+
+      /* Inline Highlights */
+      .rich-text .rt-marker-yellow { background: linear-gradient(transparent 60%, #fef08a 60%); font-weight: bold; padding: 0 4px; display: inline; }
+      .rich-text .rt-marker-pink { background: linear-gradient(transparent 60%, #fbcfe8 60%); font-weight: bold; padding: 0 4px; display: inline; }
+      .rich-text .rt-text-red { color: #e11d48; font-weight: bold; display: inline; }
+      .rich-text .rt-text-blue { color: #0ea5e9; font-weight: bold; display: inline; }
+      
+      /* Images */
+      .rich-text .rt-image { max-width: 100%; height: auto; border-radius: 1.5rem; margin: 2em auto; display: block; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1); border: 1px solid #e2e8f0; }
+
+      .rich-text hr { border: none; border-top: 2px dashed #e2e8f0; margin: 3em 0; }
+
+      /* Embedded Components */
+      .embedded-book-card {
+        display: flex; gap: 1.5rem; padding: 2rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 2rem; margin: 3rem 0; box-shadow: 0 15px 30px -5px rgb(0 0 0 / 0.05); cursor: default; user-select: none; align-items: center;
+      }
+      .embedded-book-card .book-icon { width: 4rem; height: 4rem; background: #f8fafc; color: #0ea5e9; display: flex; align-items: center; justify-content: center; border-radius: 1.5rem; flex-shrink: 0; }
+      .embedded-book-card .book-info { flex: 1; overflow: hidden; }
+      .embedded-book-card .book-title { font-weight: bold; font-size: 1.3rem; color: #0c4a6e; margin-bottom: 0.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .embedded-book-card .book-meta { font-size: 0.9rem; color: #94a3b8; display: flex; items-center: center; gap: 1.2rem; }
+      .embedded-book-card .book-location { color: #f59e0b; font-weight: bold; }
+
+      /* Editor Specific */
+      [contenteditable]:focus { outline: none; }
+      .editor-placeholder:empty:before { content: attr(data-placeholder); color: #cbd5e1; cursor: text; }
+      
+      ::-webkit-scrollbar { width: 10px; }
+      ::-webkit-scrollbar-track { background: #f8fafc; }
+      ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; border: 3px solid #f8fafc; }
+      ::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "firebase/": "https://esm.sh/firebase@^12.7.0/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.462.0",
+    "vite": "https://esm.sh/vite@^7.3.0",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
